@@ -1,6 +1,6 @@
 "use strict";
 
-const STORAGE_KEY = "language-town-v3-1";
+const STORAGE_KEY = "language-town-v3-2";
 const SHOP_ORDER = ["daily", "restaurant", "hotel", "outdoor"];
 const AVATARS = { daily: "👩🏻‍🌾", restaurant: "🧑🏻‍🍳", hotel: "👩🏻‍💼", outdoor: "🧑🏻‍🎨" };
 let data = null;
@@ -14,7 +14,7 @@ function defaultProgress() {
 
 function defaultState() {
   return {
-    version: "3.1",
+    version: "3.2",
     coins: 100,
     xp: 0,
     level: 1,
@@ -236,13 +236,13 @@ function renderInputs(question, answer, locked) {
   }
   if (question.type === "listWriting") {
     return question.wordFields.map((field, index) => `<label class="write-line"><label>${index + 1}. ${field.initial}_____</label><input data-field="${field.id}" value="${answer && answer[field.id] ? answer[field.id] : ""}" placeholder="type the word" ${disabled} /></label>`).join("")
-      + `<label class="field-label" style="margin-top:12px;">${question.messageLabel} · 5—12 words</label><textarea class="small" id="messageInput" placeholder="Remember to bring..." ${disabled}>${answer && answer.message ? answer.message : ""}</textarea>`;
+      + `<label class="field-label" style="margin-top:12px;">${question.messageLabel} · ${question.messageMinWords}—${question.messageMaxWords} words</label><textarea class="small" id="messageInput" placeholder="Remember to bring..." ${disabled}>${answer && answer.message ? answer.message : ""}</textarea>`;
   }
   if (question.type === "multiText") {
     return question.fields.map(field => `<label class="field-label">${field.label}</label><input class="text-input" data-field="${field.id}" value="${answer && answer[field.id] ? answer[field.id] : ""}" placeholder="Write your answer..." ${disabled} />`).join("");
   }
   const isLong = question.type === "longWriting";
-  return `<textarea class="${isLong ? "" : "small"}" id="writingInput" placeholder="Write your answer in English..." ${disabled}>${answer || ""}</textarea>${question.minWords ? `<div class="hint">词数要求：${question.minWords}—${question.maxWords} 词 · 当前 <b id="wordCount">${wordCount(answer)}</b> 词</div>` : ""}`;
+  return `${question.starter ? `<div class="starter"><b>句型支架</b><span>${question.starter}</span></div>` : ""}<textarea class="${isLong ? "" : "small"}" id="writingInput" placeholder="Write your answer in English..." ${disabled}>${answer || ""}</textarea>${question.minWords ? `<div class="hint">词数要求：${question.minWords}—${question.maxWords} 词 · 当前 <b id="wordCount">${wordCount(answer)}</b> 词</div>` : ""}`;
 }
 
 function renderHints(question, progress) {
@@ -305,7 +305,7 @@ function bindQuestionEvents(question, progress) {
     }));
     const totalInput = $("totalInput");
     if (totalInput) totalInput.addEventListener("input", () => {
-      const selected = Array.isArray(progress.answers[question.id]) ? progress.answers[question.id] : [];
+      const selected = selectedIds(question, progress);
       progress.answers[question.id] = { ids: selected, total: totalInput.value };
       progress.lastWrong = false;
       saveState();
@@ -421,8 +421,11 @@ function evaluate(question, progress) {
     return { ok: true };
   }
   if (question.id === "HOT4") {
-    const missing = question.rubric.filter(item => !item.keywords.some(keyword => includesAny(text, [keyword])));
-    if (missing.length) return { ok: false, feedback: missing.map(item => item.feedback).join(" ") };
+    if (!includesAny(text, ["welcome"])) return { ok: false, feedback: "请补充欢迎语 Welcome to Language Town。" };
+    if (!includesAny(text, ["courtyard"])) return { ok: false, feedback: "请补充早餐地点 courtyard。" };
+    const hasSeven = includesAny(text, ["7", "seven"]);
+    const hasNine = includesAny(text, ["9", "nine"]);
+    if (!hasSeven || !hasNine) return { ok: false, feedback: "请补充早餐时间 7—9 a.m.。" };
     return { ok: true };
   }
   if (question.id === "OUT4") {

@@ -1,8 +1,9 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "meta": {
     "title": "语言小镇四店题库",
     "difficultyScale": ["A2", "A2+", "B1"],
+    "difficultyNote": "以 A2—A2+ 为主；综合任务保留少量 B1 表达，但提供句型和词数支架。",
     "outputTypes": ["选择", "改错", "口头产出", "书面产出"],
     "hintRule": "S1 词库与释义 / S2 句型支架 / S3 自查清单，三选一使用，不叠加。",
     "gradingRule": "开放题按语义要素判定，接受同义表达；标点和拼写不单独作为失败条件，除非影响理解。"
@@ -179,7 +180,7 @@
       "difficulty": "A2+",
       "outputType": "书面产出",
       "cognitiveAction": "词汇回忆与短句产出",
-      "prompt": "根据 t / u / m 首字母完成三件行李，再写一句 5—12 词的英文提醒。",
+      "prompt": "根据中文提示补全三件行李，再写一句 4—10 词的英文提醒。需要毛巾、雨伞和地图。",
       "type": "listWriting",
       "wordFields": [
         {"id": "word1", "initial": "t", "answer": "towel"},
@@ -187,26 +188,27 @@
         {"id": "word3", "initial": "m", "answer": "map"}
       ],
       "messageLabel": "Reminder",
-      "messageMinWords": 5,
-      "messageMaxWords": 12,
+      "messageMinWords": 4,
+      "messageMaxWords": 10,
+      "starter": "Remember to bring... / Don't forget to pack...",
       "correctAnswer": {"word1": "towel", "word2": "umbrella", "word3": "map", "message": "Remember to bring your towel."},
       "acceptedAnswers": [
         {"word1": "towel", "word2": "umbrella", "word3": "map", "message": "Remember to bring your towel."},
         {"word1": "towel", "word2": "umbrella", "word3": "map", "message": "Don't forget to pack an umbrella."}
       ],
-      "requiredElements": ["三件物品正确", "提醒句 5—12 词", "包含 pack / bring / remember 等表达", "至少提到一件委托物品"],
+      "requiredElements": ["三件物品正确", "提醒句 4—10 词", "包含 pack / bring / remember 等表达", "至少提到一件委托物品"],
       "acceptableVariants": {"pack": ["remember to bring", "don't forget", "take"], "towel": ["a towel", "your towel"], "umbrella": ["an umbrella", "your umbrella"], "map": ["a map", "the map"]},
       "errorPaths": [
         {"type": "物品拼写错误", "feedback": "检查三个首字母：t、u、m。"},
         {"type": "物品与委托无关", "feedback": "三件物品都应来自 Mia 的旅行委托。"},
         {"type": "缺少提醒句", "feedback": "请再写一句完整的英文提醒。"},
-        {"type": "词数不符", "feedback": "提醒句需要 5—12 个英文词。"},
+        {"type": "词数不符", "feedback": "提醒句需要 4—10 个英文词。"},
         {"type": "语义不完整", "feedback": "提醒句需要说明携带或打包哪件物品。"}
       ],
       "hints": {
         "S1": "毛巾 / 雨伞 / 地图",
         "S2": "Remember to bring... / Don't forget to pack...",
-        "S3": "检查三个单词、完整句意和 5—12 词词数。"
+        "S3": "检查三个单词、完整句意和 4—10 词词数。"
       },
       "learning": {"words": ["towel", "umbrella", "map"], "sentences": ["Remember to bring your towel.", "Don't forget to pack an umbrella."]}
     },
@@ -280,8 +282,9 @@
       "difficulty": "A2+",
       "outputType": "口头产出",
       "cognitiveAction": "账单说明",
-      "prompt": "账单多收了一杯水。请当场向服务员说明，写出你会说的话。",
+      "prompt": "账单多收了一杯水。请用英文写出你会对服务员说的话，可以从 You charged us for... 开始。",
       "type": "shortWriting",
+      "starter": "You charged us for an extra glass of water.",
       "correctAnswer": "You charged us for an extra glass of water.",
       "acceptedAnswers": [
         "You charged us for an extra glass of water.",
@@ -293,8 +296,7 @@
       "errorPaths": [
         {"type": "过去时语域错误", "feedback": "场景是当场核对，请使用现在时或 there seems to be。"},
         {"type": "缺少 extra", "feedback": "要说明是多收的一杯水，加上 extra。"},
-        {"type": "信息不完整", "feedback": "请指出具体错误：多收了一杯水。"},
-        {"type": "委婉版本时态冲突", "feedback": "委婉版本使用 There seems to be... were charged，与 There seems to be 的现在时语域冲突。"}
+        {"type": "信息不完整", "feedback": "请指出具体错误：多收了一杯水。"}
       ],
       "hints": {
         "S1": "extra = 额外的；charge = 收费",
@@ -427,61 +429,61 @@
       "shop": "hotel",
       "order": 4,
       "title": "欢迎卡修订",
-      "difficulty": "B1",
+      "difficulty": "A2+",
       "outputType": "书面产出",
-      "cognitiveAction": "短文修订",
-      "prompt": "修改下面的欢迎卡，使语气更礼貌，并补充早餐地点。",
+      "cognitiveAction": "短欢迎卡改写",
+      "prompt": "把欢迎卡改写成 2—3 句英文：欢迎 Ms. Green，并告诉她早餐在庭院、7 点到 9 点。结尾可以写 The Hotel Team。",
       "material": {"type": "draft", "title": "Welcome card · draft", "lines": ["Dear Ms. Green,", "Welcome. Your room is good. Breakfast is at seven.", "Language Town"]},
-      "type": "longWriting",
-      "correctAnswer": "Dear Ms. Green,\nWelcome to Language Town. We hope you enjoy your stay. Breakfast is served in the courtyard from 7 to 9 a.m.\nThe Hotel Team",
-      "acceptedAnswers": ["Dear Ms. Green, Welcome to Language Town. We hope you enjoy your stay. Breakfast is served in the courtyard from 7 to 9 a.m. The Hotel Team."],
+      "type": "shortWriting",
+      "starter": "Welcome to Language Town. Breakfast is served in the courtyard from 7 to 9 a.m.",
+      "correctAnswer": "Dear Ms. Green, Welcome to Language Town. Breakfast is served in the courtyard from 7 to 9 a.m. The Hotel Team.",
+      "acceptedAnswers": ["Dear Ms. Green, Welcome to Language Town. Breakfast is served in the courtyard from 7 to 9 a.m. The Hotel Team."],
+      "requiredElements": ["欢迎 Ms. Green", "早餐地点 courtyard", "早餐时间 7—9 a.m."],
       "rubric": [
-        {"id": "salutation", "label": "称呼", "keywords": ["dear", "ms. green"], "feedback": "请保留称呼 Dear Ms. Green。"},
         {"id": "welcome", "label": "欢迎语", "keywords": ["welcome"], "feedback": "请补充欢迎语 Welcome to..."},
-        {"id": "wish", "label": "祝福语", "keywords": ["enjoy your stay", "pleasant stay", "wish you"], "feedback": "请补充祝福语，如 We hope you enjoy your stay。"},
-        {"id": "breakfast", "label": "早餐时间与地点", "keywords": ["7", "9", "courtyard"], "feedback": "请补充早餐时间 7—9 a.m. 和地点 courtyard。"},
-        {"id": "signature", "label": "落款", "keywords": ["hotel team", "language town"], "feedback": "请补充落款 The Hotel Team。"}
+        {"id": "location", "label": "早餐地点", "keywords": ["courtyard"], "feedback": "请补充早餐地点 courtyard。"},
+        {"id": "time", "label": "早餐时间", "keywords": ["7", "9"], "feedback": "请补充早餐时间 7—9 a.m。"}
       ],
       "errorPaths": [
-        {"type": "缺称呼", "feedback": "请保留称呼 Dear Ms. Green。"},
         {"type": "缺欢迎语", "feedback": "请补充 Welcome to Language Town。"},
-        {"type": "缺祝福语", "feedback": "请补充 We hope you enjoy your stay 等祝福语。"},
-        {"type": "缺早餐时间或地点", "feedback": "请补充 7—9 a.m. 和 courtyard。"},
-        {"type": "缺落款", "feedback": "请补充 The Hotel Team。"}
+        {"type": "缺早餐地点", "feedback": "请补充早餐地点 courtyard。"},
+        {"type": "缺早餐时间", "feedback": "请补充早餐时间 7—9 a.m。"}
       ],
       "hints": {
-        "S1": "欢迎 / 祝福 / 落款",
-        "S2": "We hope you enjoy your stay.",
-        "S3": "检查称呼、欢迎语、祝福语、早餐信息和落款五项。"
+        "S1": "welcome = 欢迎；courtyard = 庭院",
+        "S2": "Welcome to... Breakfast is served in... from... to...",
+        "S3": "检查欢迎语、早餐地点和 7—9 点时间。"
       },
-      "learning": {"words": ["stay", "courtyard"], "sentences": ["We hope you enjoy your stay.", "Breakfast is served in the courtyard from 7 to 9 a.m."]}
+      "learning": {"words": ["courtyard"], "sentences": ["Breakfast is served in the courtyard from 7 to 9 a.m."]}
     },
     {
       "id": "OUT1",
       "shop": "outdoor",
       "order": 1,
       "title": "计划判断",
-      "difficulty": "B1",
-      "outputType": "书面产出",
-      "cognitiveAction": "综合判断",
-      "prompt": "下午两点可能下雨，登山路线湿滑，游客体力一般，日落时间是五点半。原计划是否可行？请用英文写出结论和原因。",
+      "difficulty": "A2+",
+      "outputType": "选择",
+      "cognitiveAction": "信息判断",
+      "prompt": "下午两点可能下雨，登山路线湿滑，日落时间是五点半。最合适的决定是？",
       "material": {"type": "travelInfo", "title": "Hiking plan", "lines": ["Weather: rain possible after 2 p.m.", "Trail: wet and slippery", "Hiker: average fitness", "Sunset: 5:30 p.m."]},
-      "type": "shortWriting",
-      "correctAnswer": "The original plan is not feasible. We should take the easier route because the path is wet and it may rain.",
-      "acceptedAnswers": ["The original plan is not feasible. We should take the easier route because the path is wet and it may rain.", "We should change the plan because the trail is slippery and rain is expected."],
-      "requiredElements": ["明确结论：不可行或需要改路线", "至少一个具体原因", "原因来自天气、路线、体力或日落信息"],
-      "acceptableVariants": {"not feasible": ["not safe", "not a good idea", "should change the plan"], "easier route": ["easier path", "lower trail"], "rain": ["rainy", "wet"], "slippery": ["wet and slippery"]},
+      "type": "single",
+      "options": [
+        {"id": "A", "text": "按原计划登山，因为天气只会短暂下雨。"},
+        {"id": "B", "text": "改走简单路线，因为下雨且路滑。"},
+        {"id": "C", "text": "取消全部活动，留在酒店不出门。"}
+      ],
+      "correctAnswer": "B",
+      "acceptedAnswers": ["B"],
       "errorPaths": [
-        {"type": "只写因为下雨", "feedback": "请写出明确结论，并给出路线建议。"},
-        {"type": "只写改路线", "feedback": "请说明为什么需要改路线。"},
-        {"type": "使用中文", "feedback": "请用英文完成产出。"}
+        {"match": "A", "type": "忽略安全风险", "feedback": "路线湿滑，不能假设雨只会短暂下。"},
+        {"match": "C", "type": "过度谨慎", "feedback": "改走简单路线更合理，不需要取消全部活动。"}
       ],
       "hints": {
-        "S1": "slippery = 滑的；feasible = 可行的",
+        "S1": "slippery = 滑的；easier route = 简单路线",
         "S2": "We should... because...",
-        "S3": "检查结论和至少一个具体原因。"
+        "S3": "选择既安全又可执行的方案。"
       },
-      "learning": {"words": ["feasible", "slippery"], "sentences": ["We should take the easier route because the path is wet and it may rain."]}
+      "learning": {"words": ["slippery", "route"], "sentences": ["We should take the easier route because the path is wet and it may rain."]}
     },
     {
       "id": "OUT2",
@@ -548,31 +550,32 @@
       "shop": "outdoor",
       "order": 4,
       "title": "英文行前提醒",
-      "difficulty": "B1",
+      "difficulty": "A2+",
       "outputType": "书面产出",
-      "cognitiveAction": "连贯表达",
-      "prompt": "写一条 25—35 词的英文消息，提醒朋友下午可能下雨、携带雨具、改走简单路线。",
+      "cognitiveAction": "简短连贯表达",
+      "prompt": "写一条 12—20 词的英文消息，提醒朋友下午可能下雨、携带雨具、改走简单路线。",
       "type": "longWriting",
-      "minWords": 25,
-      "maxWords": 35,
-      "correctAnswer": "It may rain this afternoon, so please take an umbrella. We should also take the easier route because the mountain path is wet and slippery.",
+      "minWords": 12,
+      "maxWords": 20,
+      "starter": "It may rain, so... We should choose... because...",
+      "correctAnswer": "It may rain, so take an umbrella. We should choose the easier route because the path is wet.",
       "acceptedAnswers": [
-        "It may rain this afternoon, so please take an umbrella. We should also choose the easier route because the mountain path is wet and slippery for our safety.",
-        "It may rain, so please take a raincoat. We should choose the easier route because the mountain path is wet and slippery this afternoon."
+        "It may rain, so take an umbrella. We should choose the easier route because the path is wet.",
+        "Please take a raincoat because it may rain. Let's choose the easier route for safety."
       ],
-      "requiredElements": ["25—35 词", "提到下午下雨", "提到 umbrella 或 raincoat", "建议改走 easier route", "使用 so/because 等逻辑连接"],
+      "requiredElements": ["12—20 词", "提到下雨", "提到 umbrella 或 raincoat", "建议改走 easier route", "使用 so/because 等逻辑连接"],
       "acceptableVariants": {"umbrella": ["raincoat"], "easier route": ["easier path", "lower route"], "so/because": ["therefore", "as a result"], "rain": ["rainy", "wet weather"]},
       "errorPaths": [
-        {"type": "词数不足", "feedback": "信息基本清楚，但不足 25 词，请补充原因或建议。"},
-        {"type": "词数过多", "feedback": "内容超过 35 词，请删去不重要的细节。"},
+        {"type": "词数不足", "feedback": "信息基本清楚，但不足 12 词，可以补充一个原因。"},
+        {"type": "词数过多", "feedback": "内容超过 20 词，请删去不重要的细节。"},
         {"type": "缺少雨具", "feedback": "你提到了下雨，但没有提醒携带雨具。"},
         {"type": "缺少路线建议", "feedback": "请补充改走简单路线的建议。"},
         {"type": "逻辑连接弱", "feedback": "尝试用 so 或 because 连接天气与路线建议。"}
       ],
       "hints": {
         "S1": "umbrella / easier route",
-        "S2": "so / because",
-        "S3": "检查词数、三个要点和逻辑连接。"
+        "S2": "It may rain, so... / We should... because...",
+        "S3": "检查 12—20 词、三个要点和逻辑连接。"
       },
       "learning": {"words": ["route", "slippery"], "sentences": ["It may rain this afternoon, so please take an umbrella.", "We should take the easier route because the mountain path is wet and slippery."]}
     }

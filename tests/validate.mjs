@@ -99,11 +99,11 @@ const correct = {
   HOT1: "D",
   HOT2: { luggage: "Yes, of course.", breakfast: "Breakfast is served from 7 to 9 a.m." },
   HOT3: "B",
-  HOT4: "Dear Ms. Green, Welcome to Language Town. We hope you enjoy your stay. Breakfast is served in the courtyard from 7 to 9 a.m. The Hotel Team.",
-  OUT1: "The original plan is not feasible. We should take the easier route because the path is wet and it may rain.",
+  HOT4: "Dear Ms. Green, Welcome to Language Town. Breakfast is served in the courtyard from 7 to 9 a.m. The Hotel Team.",
+  OUT1: "B",
   OUT2: ["raincoat", "map", "water"],
   OUT3: "You should take a raincoat because it may rain this afternoon.",
-  OUT4: "It may rain this afternoon, so please take an umbrella. We should also take the easier route because the mountain path is wet and slippery."
+  OUT4: "It may rain, so take an umbrella. We should choose the easier route because the path is wet."
 };
 for (const [id, answer] of Object.entries(correct)) check(id, answer, true, "正确答案");
 
@@ -116,8 +116,9 @@ check("DAY4", { word1: "towel", word2: "umbrella", word3: "map", message: "Bring
 check("RES3", "We were charged yesterday.", false, "时态语域错误");
 check("HOT2", { luggage: "Yes, of course.", breakfast: "" }, false, "漏答早餐");
 check("HOT4", "Dear Ms. Green, Welcome. Breakfast is at seven. Language Town", false, "欢迎卡缺项");
-check("OUT1", "因为下雨，所以改路线。", false, "中文产出");
+check("HOT4", "Welcome. Breakfast is in the courtyard from 7 to 9.", true, "简化欢迎卡");
+check("OUT1", "A", false, "忽略安全风险");
 check("OUT2", ["raincoat", "map", "water", "camera"], false, "超容量");
-check("OUT4", "It may rain, please take an umbrella and choose the easier route.", false, "词数不足");
+check("OUT4", "Take an umbrella.", false, "词数不足");
 
 console.log("PASS: 4 shops, 16 questions, all correct paths and representative error paths validated.");
