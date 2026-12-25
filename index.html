@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4ead8" />
+  <title>语言小镇 · Language Town</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="返回小镇地图">
+        <span class="brand-mark">⌂</span>
+        <span><b>语言小镇</b><small>LANGUAGE TOWN</small></span>
+      </button>
+      <div class="stats">
+        <div class="stat"><span>🪙</span><div><b id="coinStat">100</b><small>金币</small></div></div>
+        <div class="stat"><span>⭐</span><div><b id="levelStat">Lv.1</b><small>小镇等级</small></div></div>
+        <div class="stat"><span>💚</span><div><b id="heartStat">0</b><small>居民好感</small></div></div>
+        <div class="stat"><span>🌱</span><div><b id="prosperityStat">0</b><small>繁荣度</small></div></div>
+        <button class="icon-btn" id="archiveBtn" title="学习档案" aria-label="学习档案">📖</button>
+        <button class="icon-btn" id="resetBtn" title="重新开始" aria-label="重新开始">↻</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel resident-panel">
+        <div class="eyebrow">Resident Commission</div>
+        <div class="resident-head">
+          <div class="avatar" id="residentAvatar"></div>
+          <div><h2 id="residentName">Mia</h2><p id="residentRole">旅行摄影师</p></div>
+        </div>
+        <div class="story"><strong id="commissionTitle">居民委托</strong><br /><span id="storyText"></span></div>
+        <div class="progress-title"><span>委托进度</span><span id="progressText">0 / 4</span></div>
+        <ol class="steps" id="stepList"></ol>
+        <div class="resident-note">提示规则：S1 词库与释义 / S2 句型支架 / S3 自查清单，三选一使用，不叠加。</div>
+      </aside>
+
+      <section class="scene" id="scene" aria-label="店铺场景">
+        <div class="scene-label"><span id="sceneIcon">🏪</span><div><b id="sceneName">日常店</b><br /><span id="sceneStatus">等待营业</span></div></div>
+        <div class="scene-actions"><button id="mapBtn">🗺️ 小镇地图</button></div>
+        <div class="speech-bubble hidden" id="speechBubble">
+          <p id="speechText"></p><small id="speechTranslation"></small>
+          <button class="listen-btn" id="listenBtn">🔊 听一遍</button>
+        </div>
+        <div class="scene-caption" id="sceneCaption"></div>
+      </section>
+
+      <aside class="panel task-panel">
+        <div class="task-head">
+          <span class="tag" id="taskTag">📌 居民委托</span>
+          <h2 id="taskTitle">任务</h2>
+          <p id="taskSubtitle"></p>
+        </div>
+        <div class="task-body" id="taskBody"></div>
+        <div class="task-footer">
+          <div class="feedback" id="feedback"></div>
+          <button class="primary-btn full" id="mainAction">提交答案</button>
+        </div>
+      </aside>
+    </main>
+
+    <div class="shop-bar">
+      <div class="shop-info"><b id="shopLevel">日常店 Lv.1</b><small id="shopDesc">完成语言任务可获得金币、经验和居民好感。</small></div>
+      <button class="secondary-btn" id="restockBtn">📦 补货 · 20 金币</button>
+      <button class="secondary-btn" id="upgradeBtn">⬆️ 升级 · 150 金币</button>
+    </div>
+  </div>
+
+  <section class="town-screen hidden" id="townScreen" aria-label="语言小镇地图">
+    <div class="town-top">
+      <div class="town-title"><h2>语言小镇</h2><p>四家店铺已开放。点击店铺，开始今天的经营。</p></div>
+      <div class="town-tip">🟢 日常店 · 🍽️ 餐厅 · 🏨 酒店 · 🎒 户外店</div>
+    </div>
+    <div id="hotspots"></div>
+    <div class="town-footer">完成居民委托 → 获得金币与经验 → 升级店铺 → 充实学习档案</div>
+  </section>
+
+  <div class="modal-backdrop hidden" id="archiveModal">
+    <div class="modal wide">
+      <button class="modal-close" data-close="archiveModal">×</button>
+      <div class="eyebrow">Learning Journal</div>
+      <h2>小镇学习档案</h2>
+      <p>这里记录你学过的单词、句型、写过的内容、完成的委托和获得的徽章。</p>
+      <div class="archive-tabs">
+        <button class="archive-tab active" data-tab="words">单词</button>
+        <button class="archive-tab" data-tab="sentences">句型</button>
+        <button class="archive-tab" data-tab="tasks">委托</button>
+        <button class="archive-tab" data-tab="writings">写作</button>
+        <button class="archive-tab" data-tab="badges">徽章</button>
+      </div>
+      <div class="archive-list" id="archiveList"></div>
+      <div class="archive-actions"><button class="secondary-btn" id="exportBtn">⬇️ 导出学习记录</button><button class="secondary-btn" id="printBtn">🖨️ 打印报告</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><div class="loading-card"><b>正在打开语言小镇…</b><span>加载场景与题库</span></div></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

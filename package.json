@@ -1,0 +1,10 @@
+{
+  "name": "language-town",
+  "version": "0.2.0",
+  "private": true,
+  "description": "语言小镇：生活情境英语学习经营游戏",
+  "scripts": {
+    "test": "node tests/validate.mjs",
+    "start": "python -m http.server 5173"
+  }
+}
